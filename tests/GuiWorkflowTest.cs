@@ -24,7 +24,7 @@ class GuiWorkflowTest {
   await (Task)window.GetType().GetMethod("Scan",Private).Invoke(window,new object[]{new[]{root},false});
   await Idle();Assert(list.Items.Count==4,"Directory discovery did not populate all four executables");
   var version=window.GetType().Assembly.GetType("PclHelper.AppVersion").GetField("Name").GetRawConstantValue().ToString();
-  Assert(window.Title=="PCL-Helper "+version&&((TextBlock)content.FindName("Version")).Text=="版本号："+version+" by 图灵镜 Turing Mirror","GUI version mismatch");
+  Assert(window.Title=="PCL-Helper "+version&&((TextBlock)content.FindName("Version")).Text=="版本号："+version+" by Project TRM","GUI version mismatch");
   Assert(window.Icon!=null&&((Image)content.FindName("BrandLogo")).Source!=null,"Window icon or header logo missing");
   Assert(content.FindName("EnableAll")==null&&content.FindName("RestoreAll")==null&&content.FindName("ClearSelection")==null,"Removed buttons are still present");
   Assert(content.FindName("FindAll")==null&&(string)((Button)content.FindName("Find")).Content=="快速扫描","Full disk scan remains in the UI");
